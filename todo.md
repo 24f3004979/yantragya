@@ -1,12 +1,13 @@
 # TODO
-1. Project Needs goal
-    What we would solve with this ?
-    what is requirements
 
-2. Project alignment with goal is must requried
-    to define and go with great power to complete the project
+1. Define Vision and project philosophy
+2. Jot down each and every feature scope to target for first release
+3. With defined feasible scope, design development pathway and milestone plans
+4. Start the development with documeting initiating referal docs
 
-    make it working an shine into its own space
+-----
 
-3. With project purpose -> Build requirement for first release
-    Making it into public access for  there usecase
+Restore and project structuring plan
+1. Need to organize project into usable stuff and easy to navigate structure
+2. Docs needs verification and revision for authentic souring of information
+3. Structure with defined vision needs to be implemented into lifecycle of each component which is going to join your project to be sure with each component

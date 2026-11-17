@@ -1,8 +1,7 @@
 '''
 Kernelized pathway
 
-Original dataset -> Infinite dimensional projection
-PCA based top n component extraction
+
 '''
 
 import numpy as np 

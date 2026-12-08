@@ -4,7 +4,12 @@ Defining simple workflow for defining nulls and building simple imputation pipel
 with sklearns existing workflow, and simplified with automated data type detection
 and auto imputation pipeline setup.
 
-CONVERTING DATASET INTO NUMBERS
+have to refactor into building a pipeline with
+different object dispatch aligned with cource content build, 
+for expperimental and usable workflow for building the pipeline through simple blueprint based workflow
+
+Would also push the data handle to take account for,
+testing and training dataset during initiation of the object.
 '''
 from sklearn.impute import SimpleImputer
 
@@ -19,7 +24,15 @@ from sklearn.compose import ColumnTransformer
 from sklearn.pipeline import Pipeline
 
 
-# Imputation and preprocessing units index
+# GLOBAL INDEXING ISSSUES
+'''
+With gloabal indexing for the statefull objects, 
+    other units in followup would alter these global elements, 
+    thus we need to make sure they dispatch into each frame rather then being global
+
+Need to fix the passthrough experimentation with building pipeline with the skelarns module.
+the internal working is still not cleared up
+'''
 '''Units would fail if wrong dtype is targeted during initiation'''
 
 imputation_units = {
@@ -93,8 +106,8 @@ class Preprocessing:
         pre_bp = self.blue_print['preprocessing']
 
         # Build transformers
-        impute_tr = ColumnTransformer(self.build_imputation_pipe(impute_bp))
-        pre_tr = ColumnTransformer(self.build_preprocessing_pipe(pre_bp))
+        impute_tr = ColumnTransformer(self.build_imputation_pipe(impute_bp), remainder='passthrough')
+        pre_tr = ColumnTransformer(self.build_preprocessing_pipe(pre_bp), remainder='passthrough')
 
         pipe = Pipeline(
             [

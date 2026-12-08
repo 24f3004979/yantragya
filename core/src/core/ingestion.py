@@ -12,7 +12,6 @@ Loading dataset, and building core required information report
 import pandas as pd
 import matplotlib.pyplot as plt
 
-
 class Data:
     '''
     Fundamental data unit

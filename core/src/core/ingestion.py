@@ -6,14 +6,17 @@ Data handling interface
 3. type inspection logic
 4. Null handle tools
 
-Targeted aim through ingestion : 
+Targeted aim through ingestion :
 Loading dataset, and building core required information report
 '''
 import pandas as pd
-import matplotlib.pyplot as plt
+
 
 class Data:
     '''
+    Needs refactoration through separate units handling different part of the process
+    a separate feature manager required for wiring up the features management,
+    which would be finally used into the main load
     Fundamental data unit
     + Extracts meta information
     + Data report generator
@@ -54,7 +57,7 @@ class Data:
 
         if not(self.path):
             return self.df # simply existing return
-        
+
         try:
             df = pd.read_csv(self.path)
             return df
@@ -68,7 +71,7 @@ class Data:
         2. can extend the listing through bins
         3. Makes other bin
         returns the final report dictionary
-        
+
         Strong convinient conversion from pandas to pythonic standard'''
 
         null_info = self.df.isnull().sum()
@@ -99,8 +102,8 @@ class Data:
             i += 1
         return indexing
 
-    def fetch_dtype(self):  # working 
-        '''returns the dtype information of the datset, 
+    def fetch_dtype(self):  # working
+        '''returns the dtype information of the datset,
         for internal computation requirements  and user references
 
         required direction for the imputation units
@@ -117,12 +120,11 @@ class Data:
                 categoricals.append(col)
 
         return numericals, categoricals
-        
+
 
     def fetch_dublicates(self):
         '''Simple fetch from main df about dublicated sum'''
-        return self.df.duplicated().sum() 
-
+        return self.df.duplicated().sum()
 
 class WrongPath(Exception):
     '''Wrong path pased for initiating data object'''

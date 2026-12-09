@@ -31,7 +31,7 @@ def get_operation(opr: str):
     raise WrongBluePrint
 
 
-def build_transformation(bp: dict[str, list[str]]):  # test required
+def build_transformation(bp: dict[str, list[str]]):  # tested
     targeted_operations = list(bp.keys())  # targeted operation
     pipe = []  # final build listing
 

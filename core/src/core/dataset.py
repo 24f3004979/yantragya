@@ -10,6 +10,7 @@ from pathlib import Path
 
 import pandas as pd
 from scipy.stats import pearsonr
+from sklearn.model_selection import train_test_split
 
 from .exceptions import WrongPathPassed
 from .utils import cardinality_check
@@ -97,3 +98,15 @@ class Dataset:
             "numerical": numericals,
             "identifier": identifier,
         }
+
+    def data_setup(self, split_size=0.2, random_state=0):
+        """Makes simple dataset setup
+        Makes split and returns the split output
+
+        Making target referening with the internal target variable
+        """
+        df = pd.read_csv(self.path)
+        y = df[self.target]
+        X = df.drop(columns=[self.target])
+
+        return train_test_split(X, y, random_state=random_state, test_size=split_size)

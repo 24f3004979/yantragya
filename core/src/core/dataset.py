@@ -11,8 +11,8 @@ from pathlib import Path
 import pandas as pd
 from scipy.stats import pearsonr
 
-from .utils import cardinality_check
 from .exceptions import WrongPathPassed
+from .utils import cardinality_check
 
 
 class Dataset:
@@ -33,7 +33,7 @@ class Dataset:
         self.meta_information: dict[str, list[str]]
 
         if not (Path(path).is_file()):
-            raise WrongPathPassed('Dataset initiation terminated')
+            raise WrongPathPassed("Dataset initiation terminated")
 
         # Internal variable declaration
         self.path = path
@@ -50,7 +50,6 @@ class Dataset:
         with simple pandas dtype check builds the meta_information dictionary
 
         meta_information = {
-            'path' : '<path_to_dataset>' # build the Data frame,
             'categorical' : categorical features,
             'numerical' : numerical features,
             'target' : target feature name,
@@ -90,7 +89,7 @@ class Dataset:
                 card_check = cardinality_check(feature_column)
                 if card_check:
                     identifier.append(col)
-                    continue # next iteration
+                    continue  # next iteration
                 categoricals.append(col)
 
         return {
